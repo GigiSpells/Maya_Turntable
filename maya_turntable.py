@@ -19,7 +19,6 @@ def get_main_maya_win():
 #idk if I even need to do all that. do more research ig
 
 
-#Fighting for my life but I can do it!
 class TurntableGUI(QtWidgets.QDialog):
 
     def __init__(self):
@@ -89,6 +88,8 @@ class TurntableGUI(QtWidgets.QDialog):
 time_unit = {"15": "game", "24": "film", "25": "pal", "30": "ntsc",
             "48": "show", "50": "palf", "60": "ntscf",}
 
+direction = {"Clockwise": -364, "Counterclockwise": 364}
+
 
 class Turntable():
 
@@ -97,6 +98,8 @@ class Turntable():
         self.frames = 120
         self.fps = "24"
         self.length_sec = (self.frames / int(self.fps))
+        self.direction = "Clockwise"
+        
 
     def make_anim_linear(self,object):
         cmds.keyTangent(object, index=(0,1), attribute='rotateY',
@@ -109,7 +112,7 @@ class Turntable():
         cmds.setAttr(f"{object}.rotateY", 0)
         cmds.setKeyframe([object], attribute='rotateY', time=['0sec'])
 
-        cmds.setAttr(f"{object}.rotateY", -364)
+        cmds.setAttr(f"{object}.rotateY", direction[f"{self.direction}"])
         cmds.setKeyframe([object], attribute='rotateY', time=[f'{self.length_sec}sec'])
 
 

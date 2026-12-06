@@ -55,6 +55,8 @@ class TurntableGUI(QtWidgets.QDialog):
         self.fps_cmbobx.setCurrentIndex(1)
         self.form_layout.addRow("FPS:", self.fps_cmbobx)
 
+        #Potentially create alternative ComboBox that lists tangent types
+        #for more graph customization
         self.lin_anim_chkbx = QtWidgets.QCheckBox()
         self.lin_anim_chkbx.setChecked(True)
         self.form_layout.addRow("Linear Animation:", self.lin_anim_chkbx)
@@ -78,8 +80,10 @@ class TurntableGUI(QtWidgets.QDialog):
         self.turntable.fps = int(self.fps_cmbobx.currentText())
 
         self.turntable.length_sec = (self.turntable.frames / self.turntable.fps)
-
+            
         self.turntable.create()
+        if self.lin_anim_chkbx.isChecked():
+            self.turntable.make_anim_linear(self.turntable.obj)
 
 
 time_unit = {"15": "game", "24": "film", "25": "pal", "30": "ntsc",
@@ -94,6 +98,10 @@ class Turntable():
         self.fps = "24"
         self.length_sec = (self.frames / int(self.fps))
 
+    def make_anim_linear(self,object):
+        cmds.keyTangent(object, index=(0,1), attribute='rotateY',
+                        inTangentType='linear', outTangentType='linear')
+
 
     def animate_rotation(self, object):
         cmds.currentUnit(time = time_unit[f"{self.fps}"])
@@ -103,9 +111,6 @@ class Turntable():
 
         cmds.setAttr(f"{object}.rotateY", -364)
         cmds.setKeyframe([object], attribute='rotateY', time=[f'{self.length_sec}sec'])
-
-        cmds.keyTangent(object, index=(0,1), inTangentType='linear', outTangentType='linear',
-                        attribute='rotateY')
 
 
     def create(self):

@@ -64,7 +64,7 @@ class TurntableGUI(QtWidgets.QDialog):
 
     def create_connections(self):
         self.create_btn.clicked.connect(self.create)
-  
+
 
     @QtCore.Slot()
     def create(self):
@@ -95,7 +95,7 @@ class Turntable():
         self.length_sec = (self.frames / int(self.fps))
 
 
-    def create_rotation(self, object):
+    def animate_rotation(self, object):
         cmds.currentUnit(time = time_unit[f"{self.fps}"])
 
         cmds.setAttr(f"{object}.rotateY", 0)
@@ -103,12 +103,10 @@ class Turntable():
 
         cmds.setAttr(f"{object}.rotateY", -364)
         cmds.setKeyframe([object], attribute='rotateY', time=[f'{self.length_sec}sec'])
-        print(self.length_sec)
 
-        cmds.selectKey(object, addTo= True, keyframe= True, time=(0,self.frames),
-                       attribute='rotateY')
-        cmds.keyTangent(object, inTangentType='linear', outTangentType='linear')
+        cmds.keyTangent(object, index=(0,1), inTangentType='linear', outTangentType='linear',
+                        attribute='rotateY')
 
 
     def create(self):
-        self.create_rotation(self.obj)
+        self.animate_rotation(self.obj)

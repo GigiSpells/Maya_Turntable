@@ -105,9 +105,9 @@ class Turntable():
         cmds.setKeyframe([object], attribute='rotateY', time=[f'{self.length_sec}sec'])
         print(self.length_sec)
 
-        #add code that straightens out animation graph for linear timing
-        #selectKey(addTo=key time=0, time=self.frames, (object)_rotateY)?? *selects the two keys in the graph? maybe?*
-        #keyTangent(inTangentType=linear, outTangentType=linear) *straightens the graph*
+        cmds.selectKey(object, addTo= True, keyframe= True, time=(0,self.frames),
+                       attribute='rotateY')
+        cmds.keyTangent(object, inTangentType='linear', outTangentType='linear')
 
 
     def create(self):

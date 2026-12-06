@@ -53,8 +53,9 @@ class TurntableGUI(QtWidgets.QDialog):
         self.fps_cmbobx.addItems(["15","24","25","30","48","50","60"])
         self.fps_cmbobx.setCurrentIndex(1)
         self.form_lay.addRow("FPS:", self.fps_cmbobx)
-        
+
         self.clock_direct_btn = QtWidgets.QRadioButton("Clockwise")
+        self.clock_direct_btn.setChecked(True)
         self.form_lay.addRow(self.clock_direct_btn)
         self.counter_direct_btn = QtWidgets.QRadioButton("Counterclockwise")
         self.form_lay.addRow(self.counter_direct_btn)
@@ -85,6 +86,11 @@ class TurntableGUI(QtWidgets.QDialog):
         else: self.turntable.frames = self.turntable.frames
 
         self.turntable.fps = int(self.fps_cmbobx.currentText())
+
+        if self.clock_direct_btn.isChecked():
+            self.turntable.direction = "Clockwise"
+        else:
+            self.turntable.direction = "Counterclockwise"
 
         self.turntable.length_sec = (self.turntable.frames / self.turntable.fps)
             

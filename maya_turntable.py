@@ -40,31 +40,39 @@ class TurntableGUI(QtWidgets.QDialog):
 
     def _form_ui(self):
 
-        self.form_layout = QtWidgets.QFormLayout()
+        self.form_lay = QtWidgets.QFormLayout()
 
         self.object_le = QtWidgets.QLineEdit()
-        self.form_layout.addRow("Object:", self.object_le)
+        self.form_lay.addRow("Object:", self.object_le)
 
         self.frames_le = QtWidgets.QLineEdit()
         self.frames_le.setPlaceholderText(f'{self.turntable.frames}')
-        self.form_layout.addRow("Frames:", self.frames_le)
+        self.form_lay.addRow("Frames:", self.frames_le)
 
         self.fps_cmbobx = QtWidgets.QComboBox()
         self.fps_cmbobx.addItems(["15","24","25","30","48","50","60"])
         self.fps_cmbobx.setCurrentIndex(1)
-        self.form_layout.addRow("FPS:", self.fps_cmbobx)
-
+        self.form_lay.addRow("FPS:", self.fps_cmbobx)
+        
+        self.clock_direct_btn = QtWidgets.QRadioButton("Clockwise")
+        self.form_lay.addRow(self.clock_direct_btn)
+        self.counter_direct_btn = QtWidgets.QRadioButton("Counterclockwise")
+        self.form_lay.addRow(self.counter_direct_btn)
+       
         #Potentially create alternative ComboBox that lists tangent types
         #for more graph customization
         self.lin_anim_chkbx = QtWidgets.QCheckBox()
         self.lin_anim_chkbx.setChecked(True)
-        self.form_layout.addRow("Linear Animation:", self.lin_anim_chkbx)
+        self.form_lay.addRow("Linear Animation:", self.lin_anim_chkbx)
 
-        self.main_lay.addLayout(self.form_layout)
+        self.main_lay.addLayout(self.form_lay)
 
 
     def create_connections(self):
         self.create_btn.clicked.connect(self.create)
+
+
+    #def check_input(self):
 
 
     @QtCore.Slot()

@@ -55,9 +55,9 @@ class TurntableGUI(QtWidgets.QDialog):
         self.fps_cmbobx.setCurrentIndex(1)
         self.form_layout.addRow("FPS:", self.fps_cmbobx)
 
-        #Add a linear animation checkbox
-        #Relevant code in Turntable() will straighten the graph for the
-        #rotation animation
+        self.lin_anim_chkbx = QtWidgets.QCheckBox()
+        self.lin_anim_chkbx.setChecked(True)
+        self.form_layout.addRow("Linear Animation:", self.lin_anim_chkbx)
 
         self.main_lay.addLayout(self.form_layout)
 

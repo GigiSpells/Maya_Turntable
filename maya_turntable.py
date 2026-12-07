@@ -54,11 +54,15 @@ class TurntableGUI(QtWidgets.QDialog):
         self.fps_cmbobx.setCurrentIndex(1)
         self.form_lay.addRow("FPS:", self.fps_cmbobx)
 
+        self.direct_form = QtWidgets.QFormLayout()
         self.clock_direct_btn = QtWidgets.QRadioButton("Clockwise")
         self.clock_direct_btn.setChecked(True)
-        self.form_lay.addRow(self.clock_direct_btn)
+        self.direct_form.addRow(self.clock_direct_btn)
         self.counter_direct_btn = QtWidgets.QRadioButton("Counterclockwise")
-        self.form_lay.addRow(self.counter_direct_btn)
+        self.direct_form.addRow(self.counter_direct_btn)
+        self.direct_grpbx = QtWidgets.QGroupBox("Direction")
+        self.direct_grpbx.setLayout(self.direct_form)
+        self.form_lay.addRow(self.direct_grpbx)
        
         #Potentially create alternative ComboBox that lists tangent types
         #for more graph customization

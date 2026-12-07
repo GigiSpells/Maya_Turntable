@@ -9,16 +9,6 @@ def get_main_maya_win():
     return wrapInstance(int(main_win), QtWidgets.QWidget)
 
 
-#TODO:
-#email professor about "import maya.cmds" and "maya.OpenMayaUI could not be resolved"
-
-#Render Animation
-#Save images and final turntable to chosen file path
-#Create a custom UI w/ Pyside6 for finetuning of turntable
-#Input for file location/name
-#idk if I even need to do all that. do more research ig
-
-
 class TurntableGUI(QtWidgets.QDialog):
 
     def __init__(self):
@@ -37,6 +27,16 @@ class TurntableGUI(QtWidgets.QDialog):
         self.main_lay.addWidget(self.create_btn)
         self.setLayout(self.main_lay)
 
+    def _create_direct_grpbx(self):
+        self.direct_form = QtWidgets.QFormLayout()
+        self.clock_direct_btn = QtWidgets.QRadioButton("Clockwise")
+        self.clock_direct_btn.setChecked(True)
+        self.direct_form.addRow(self.clock_direct_btn)
+        self.counter_direct_btn = QtWidgets.QRadioButton("Counterclockwise")
+        self.direct_form.addRow(self.counter_direct_btn)
+        self.direct_grpbx = QtWidgets.QGroupBox("Direction")
+        self.direct_grpbx.setLayout(self.direct_form)
+        self.form_lay.addRow(self.direct_grpbx)
 
     def _form_ui(self):
 
@@ -53,19 +53,9 @@ class TurntableGUI(QtWidgets.QDialog):
         self.fps_cmbobx.addItems(["15","24","25","30","48","50","60"])
         self.fps_cmbobx.setCurrentIndex(1)
         self.form_lay.addRow("FPS:", self.fps_cmbobx)
-
-        self.direct_form = QtWidgets.QFormLayout()
-        self.clock_direct_btn = QtWidgets.QRadioButton("Clockwise")
-        self.clock_direct_btn.setChecked(True)
-        self.direct_form.addRow(self.clock_direct_btn)
-        self.counter_direct_btn = QtWidgets.QRadioButton("Counterclockwise")
-        self.direct_form.addRow(self.counter_direct_btn)
-        self.direct_grpbx = QtWidgets.QGroupBox("Direction")
-        self.direct_grpbx.setLayout(self.direct_form)
-        self.form_lay.addRow(self.direct_grpbx)
        
-        #Potentially create alternative ComboBox that lists tangent types
-        #for more graph customization
+        self._create_direct_grpbx()
+
         self.lin_anim_chkbx = QtWidgets.QCheckBox()
         self.lin_anim_chkbx.setChecked(True)
         self.form_lay.addRow("Linear Animation:", self.lin_anim_chkbx)
@@ -75,9 +65,6 @@ class TurntableGUI(QtWidgets.QDialog):
 
     def create_connections(self):
         self.create_btn.clicked.connect(self.create)
-
-
-    #def check_input(self):
 
 
     @QtCore.Slot()

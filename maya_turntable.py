@@ -27,6 +27,7 @@ class TurntableGUI(QtWidgets.QDialog):
         self.main_lay.addWidget(self.create_btn)
         self.setLayout(self.main_lay)
 
+
     def _create_direct_grpbx(self):
         self.direct_form = QtWidgets.QFormLayout()
         self.clock_direct_btn = QtWidgets.QRadioButton("Clockwise")
@@ -37,6 +38,7 @@ class TurntableGUI(QtWidgets.QDialog):
         self.direct_grpbx = QtWidgets.QGroupBox("Direction")
         self.direct_grpbx.setLayout(self.direct_form)
         self.form_lay.addRow(self.direct_grpbx)
+
 
     def _form_ui(self):
 
@@ -77,13 +79,12 @@ class TurntableGUI(QtWidgets.QDialog):
         else: self.turntable.frames = self.turntable.frames
 
         self.turntable.fps = int(self.fps_cmbobx.currentText())
+        self.turntable.length_sec = (self.turntable.frames / self.turntable.fps)
 
         if self.clock_direct_btn.isChecked():
             self.turntable.direction = "Clockwise"
         else:
             self.turntable.direction = "Counterclockwise"
-
-        self.turntable.length_sec = (self.turntable.frames / self.turntable.fps)
             
         self.turntable.create()
         if self.lin_anim_chkbx.isChecked():
@@ -100,6 +101,7 @@ class Turntable():
 
     def __init__(self):
         self.obj = ""
+        self.selection = cmds.ls(selection=True)
         self.frames = 120
         self.fps = "24"
         self.length_sec = (self.frames / int(self.fps))
@@ -122,4 +124,8 @@ class Turntable():
 
 
     def create(self):
+        if self.obj == "":
+            self.obj = self.selection[0]
+        else:
+            self.obj = self.obj
         self.animate_rotation(self.obj)

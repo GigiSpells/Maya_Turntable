@@ -43,8 +43,6 @@ class TurntableGUI(QtWidgets.QDialog):
     def _form_ui(self):
 
         self.form_lay = QtWidgets.QFormLayout()
-        self.form_lay.setLabelAlignment(QtCore.Qt.AlignmentFlag.AlignLeft)
-        self.form_lay.setFormAlignment(QtCore.Qt.AlignmentFlag.AlignLeft)
 
         self.object_le = QtWidgets.QLineEdit()
         self.form_lay.addRow("Object:", self.object_le)

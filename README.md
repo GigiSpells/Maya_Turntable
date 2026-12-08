@@ -2,7 +2,7 @@
 Maya tool that allows for the quick creation of 3D model turntables
 
 Github:
-https://github.com/GigiSpells/Maya-Turntable
+https://github.com/GigiSpells/Maya_Turntable
 
 This tool is designed to allow 3D artists to quickly generate a customizable
 turnaround for their work, whether prior to rendering for display or
